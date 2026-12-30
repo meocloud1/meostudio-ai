@@ -205,3 +205,83 @@ input {
     margin: 3px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+.row {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#modes {
+  margin: 0 auto 18px;
+}
+#modes button {
+  border-radius: 30px;
+}
+#modes .active,
+#import,
+#export {
+  background: #7046d8;
+  color: white;
+}
+#project {
+  max-width: 60%;
+}
+#viewer {
+  width: min(94%, 680px);
+}
+#player > * {
+  display: block;
+  margin: 16px auto;
+  max-width: 100%;
+  width: 100%;
+  max-height: 42vh;
+  object-fit: contain;
+}
+#trim {
+  margin-top: 20px;
+}
+#trim h2 {
+  margin: 0 0 15px;
+}
+#trim .row label {
+  flex: 1;
+  min-width: 90px;
+}
+#mono {
+  width: auto;
+}
+.clip {
+  display: grid;
+  place-items: center;
+  height: 158px;
+  background:
+    radial-gradient(ellipse at 20% 80%, #524386, transparent),
+    linear-gradient(135deg, #241847, #295267);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.card footer {
+  padding: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#result {
+  margin: 20px auto;
+}
+#images {
+  margin-top: 24px;
+}
+main {
+  margin-top: 4vh;
+}
+@media (max-width: 500px) {
+  .row button {
+    padding: 10px;
+    font-size: 13px;
+  }
+}

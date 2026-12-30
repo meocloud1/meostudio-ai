@@ -14,15 +14,24 @@
       MeoStudio <em>AI</em></strong
     >
     <nav>
-      <button id="studio" class="active">Image studio</button
-      ><button id="library">Gallery</button>
+      <button id="studio" class="active">Create</button
+      ><button id="library">Projects</button>
     </nav>
     <button id="settings">Settings</button>
   </header>
   <main>
+    <div class="row">
+      <select aria-label="Current project" id="project"></select
+      ><button id="add">+ Project</button>
+    </div>
     <section id="editor">
-      <small>IMAGE STUDIO</small>
       <h1>What will you create?</h1>
+      <div id="modes" class="row">
+        <button data-mode="image">Image</button
+        ><button data-mode="video">Video</button
+        ><button data-mode="music">Music</button
+        ><button data-mode="voice">Voice</button>
+      </div>
       <form>
         <textarea
           required
@@ -41,16 +50,36 @@
             <option>3:2</option>
             <option>2:3</option>
           </select>
+          <select id="orientation" aria-label="Video format">
+            <option>Landscape · 5s</option>
+            <option>Portrait · 5s</option>
+          </select>
+          <select id="seconds" aria-label="Music duration">
+            <option value="10">10 seconds</option>
+            <option value="20">20 seconds</option>
+            <option value="30">30 seconds</option>
+          </select>
+          <select id="voice" aria-label="Voice">
+            <option>alloy</option>
+            <option>nova</option>
+            <option>onyx</option>
+          </select>
           <button id="run">✦ &nbsp; Generate</button>
         </div>
       </form>
       <p id="hint"></p>
       <div id="result"></div>
-      <h2>Prompt ideas</h2>
+      <h2 id="ideas">Prompt ideas</h2>
       <div class="grid" id="examples"></div>
     </section>
     <section id="collection" hidden>
-      <h1>Gallery</h1>
+      <h1>Project library</h1>
+      <div class="row" id="manage">
+        <button id="rename">Rename</button
+        ><button id="drop">Delete project</button
+        ><button id="import">Import media</button>
+      </div>
+      <input type="file" id="file" hidden accept=".mp4,.webm,.wav,.mp3" />
       <p>Stored in this browser on this device.</p>
       <div class="grid" id="images"></div>
     </section>
@@ -70,17 +99,46 @@
         autocomplete="off"
         placeholder="Optional if set on server"
     /></label>
+    <label
+      >Runway API key<input type="password" autocomplete="off" id="runway"
+    /></label>
+    <label
+      >ElevenLabs API key<input type="password" autocomplete="off" id="eleven"
+    /></label>
     <p>
-      The key stays in this tab until reload and is sent through the local
-      server only for OpenAI requests.
+      Keys stay in this tab until reload. Each request sends only the selected
+      provider’s key through the local server.
     </p>
     <button id="done">Done</button>
   </dialog>
   <dialog id="viewer">
-    <button id="close">Close</button><img alt="Generated artwork" id="full" />
+    <button id="close">Close</button>
+    <div id="player"></div>
     <p id="caption"></p>
-    <a id="save" download="meostudio.png">Download PNG</a>
-    <button id="reuse">Reuse prompt</button> <button id="remove">Delete</button>
+    <a id="save">Download</a> <button id="reuse">Reuse prompt</button>
+    <button id="remove">Delete</button>
+    <form id="trim">
+      <h2>Media editor</h2>
+      <div class="row">
+        <label
+          >Start (s)<input required type="number" min="0" step="any" id="start"
+        /></label>
+        <label
+          >End (s)<input required type="number" min="0.01" step="any" id="end"
+        /></label>
+      </div>
+      <label
+        >Volume (%)<input type="number" id="gain" min="0" max="200" required
+      /></label>
+      <label id="filter"
+        ><input id="mono" type="checkbox" /> Black and white</label
+      >
+      <p>
+        Export a new clip up to 10 minutes. The original stays in your project.
+      </p>
+      <button id="export">Save edited copy</button>
+      <p id="feedback" role="status"></p>
+    </form>
   </dialog>
   <script src="studio.js"></script>
 </html>
