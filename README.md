@@ -1,4 +1,4 @@
-# MeoStudio AI · v0.2.0
+# MeoStudio AI · v0.3.0
 
 Create images, short videos, instrumental tracks and voiceovers in one local workspace.
 Organize them by project or import your own clips for editing.
@@ -18,6 +18,35 @@ python -m uvicorn app:app --host 127.0.0.1 --port 8787
 
 On Windows use `py -3 -m venv .venv` and `.venv\Scripts\Activate.ps1` for
 the first two steps. Visit http://127.0.0.1:8787 and choose one provider.
+
+### Workflows
+
+![Night train workflow branching into video and narration](workflow.png)
+
+Open **Workflows** and run the initial creative brief without any keys. Edit
+the brief, add steps and use each input menu to connect an earlier text step.
+The canvas lays out branches automatically. Each project autosaves one graph
+in this browser. Export a JSON copy before resetting or loading a template.
+
+- **Agents** use OpenAI GPT-4.1 mini with the OpenAI key in Settings. The director
+  writes visual prompts, the writer drafts narration and the producer outlines
+  an original instrumental. Each makes a single text request per run. Chain
+  them or branch into different roles from one brief.
+- **Plugin marketplace** offers four bundled, free prompt extensions.
+  Install a tool to add it to the step menu. The plugin appends a fixed
+  direction locally. Remove its steps from all projects before uninstalling.
+- **Community templates** includes four first-party starters. Import community
+  JSON files locally or [contribute via GitHub](CONTRIBUTING.md). Review all text
+  before running. Imports never start a job automatically.
+- **Outputs** use the media settings from Create and save to Projects. Media
+  steps end a branch. Text results are temporary. Exported graphs include
+  your instructions but omit settings, credentials, results and media.
+
+Graphs allow up to 16 steps. Steps run in numbered order and stop on the first
+error. Keep the tab open. A rerun repeats all steps, including billable calls.
+The confirmation lists cloud destinations. Text from upstream steps is shared
+with those providers. Check provider limits, especially the 1,000-character
+video prompt limit.
 
 ### Media editor and projects
 
@@ -82,5 +111,10 @@ FastAPI serves the HTML, CSS and JavaScript in web/ and handles provider request
 in app.py and media.py. Run `python -m unittest -v` for mocked provider, validation and FFmpeg tests.
 Contributions are welcome. Include tests for provider changes and omit keys,
 personal images and model weights from commits.
+
+For the optional browser smoke test, start the server on port 8787, install
+Playwright with `python -m pip install playwright` and `python -m playwright install chromium`,
+then run `python checks/workflows.py`. It mocks cloud requests in an isolated
+browser profile.
 
 Licensed under [Apache 2.0](LICENSE).

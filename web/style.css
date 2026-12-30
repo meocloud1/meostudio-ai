@@ -285,3 +285,103 @@ main {
     font-size: 13px;
   }
 }
+.flowbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 24px 0 16px;
+}
+.flowbar h2 {
+  margin: 0 auto 0 0;
+}
+#execute {
+  background: #724ce0;
+  margin-left: auto;
+}
+#board {
+  overflow: auto;
+  max-height: 62vh;
+  border: 1px solid #383347;
+  border-radius: 16px;
+  background:
+    radial-gradient(#343143 1px, transparent 1px) 0 0/18px 18px,
+    #111018;
+}
+#canvas {
+  position: relative;
+  min-height: 270px;
+  text-align: left;
+}
+#canvas svg {
+  position: absolute;
+  fill: none;
+  stroke: #aa87ff;
+  stroke-width: 2;
+}
+#canvas article {
+  position: absolute;
+  width: 254px;
+  height: 188px;
+  background: #201e2b;
+  padding: 13px;
+  border-radius: 15px;
+  border: 1px solid #49405c;
+  border-top: 3px solid #a684ff;
+}
+#canvas .agent {
+  border-top-color: #66dec9;
+}
+#canvas .output {
+  border-top-color: #ffa675;
+}
+#canvas strong {
+  font-size: 15px;
+  justify-content: space-between;
+  letter-spacing: 0;
+}
+#canvas button {
+  padding: 1px 7px;
+}
+#canvas select {
+  padding: 5px;
+  width: 100%;
+  margin-top: 8px;
+  font-size: 13px;
+}
+#canvas textarea {
+  margin-top: 10px;
+  font-size: 14px;
+  min-height: 0;
+  height: 82px;
+  resize: none;
+  background: #14131c;
+  border-radius: 8px;
+}
+#canvas article:first-of-type textarea {
+  height: 128px;
+}
+#canvas textarea:focus {
+  outline: 1px solid #ad8eff;
+}
+#entries section,
+#log section {
+  text-align: left;
+  border-top: 1px solid #373441;
+  padding: 16px 0;
+}
+#log p {
+  white-space: pre-wrap;
+}
+#catalog h2 {
+  margin: 16px 0;
+}
+@media (max-width: 650px) {
+  nav button {
+    padding: 9px;
+  }
+  .flowbar button {
+    font-size: 12px;
+    padding: 10px;
+  }
+}

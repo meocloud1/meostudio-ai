@@ -15,6 +15,7 @@
     >
     <nav>
       <button id="studio" class="active">Create</button
+      ><button id="flows">Workflows</button
       ><button id="library">Projects</button>
     </nav>
     <button id="settings">Settings</button>
@@ -24,6 +25,34 @@
       <select aria-label="Current project" id="project"></select
       ><button id="add">+ Project</button>
     </div>
+    <section id="automation" hidden>
+      <div class="flowbar">
+        <h2>Workflow builder</h2>
+        <button id="templates">Community templates</button
+        ><button id="market">Plugin marketplace</button>
+      </div>
+      <div id="work">
+        <div class="flowbar">
+          <select id="types" aria-label="Step type"></select
+          ><button id="append">+ Add step</button
+          ><button id="loadFlow">Import</button
+          ><input type="file" accept=".json" id="jsonFile" hidden /><button
+            id="downloadFlow"
+          >
+            Export</button
+          ><button id="clearFlow">Reset</button
+          ><button id="execute">▶ Run workflow</button>
+        </div>
+        <div id="board"><div id="canvas"></div></div>
+      </div>
+      <p id="notice" role="status"></p>
+      <div id="log"></div>
+    </section>
+    <dialog id="catalog">
+      <button id="dismiss">Close</button>
+      <h2 id="heading"></h2>
+      <div id="entries"></div>
+    </dialog>
     <section id="editor">
       <h1>What will you create?</h1>
       <div id="modes" class="row">
@@ -141,4 +170,5 @@
     </form>
   </dialog>
   <script src="studio.js"></script>
+  <script src="flows.js"></script>
 </html>

@@ -1,3 +1,4 @@
+from agents import agents
 from media import router
 from fastapi.responses import JSONResponse
 import asyncio
@@ -12,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, SecretStr
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-app = FastAPI(title="MeoStudio AI", version="0.2.0")
+app = FastAPI(title="MeoStudio AI", version="0.3.0")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 COMFY = os.getenv("COMFY_URL", "http://127.0.0.1:8188").rstrip("/")
 SIZES = {"1:1": (1024, 1024), "3:2": (1536, 1024), "2:3": (1024, 1536)}
@@ -104,5 +105,6 @@ async def generate(job: Job):
         raise HTTPException(502, "No usable image. Check the provider connection and model.")
 
 
+app.include_router(agents)
 app.include_router(router)
 app.mount("/", StaticFiles(directory="web", html=True))

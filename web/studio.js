@@ -99,6 +99,7 @@ let mode = "image",
   busy = false;
 const drafts = {};
 function projectList() {
+  window.dispatchEvent(new Event("projectChanged"));
   localStorage.meoProjects = JSON.stringify(projects);
   localStorage.meoCurrent = current;
   $("project").replaceChildren(
@@ -141,15 +142,17 @@ $("drop").onclick = async () => {
     };
     return cursor;
   });
+  localStorage.removeItem("flow:" + id);
   delete projects[id];
   current = "home";
   projectList();
 };
-for (const name of ["studio", "library"])
+for (const name of ["studio", "library", "flows"])
   $(name).onclick = () => {
     $("editor").hidden = name !== "studio";
-    $("collection").hidden = name === "studio";
-    for (const key of ["studio", "library"])
+    $("collection").hidden = name !== "library";
+    $("automation").hidden = name !== "flows";
+    for (const key of ["studio", "library", "flows"])
       $(key).classList.toggle("active", key === name);
     if (name === "library") gallery();
   };
@@ -389,6 +392,23 @@ document.querySelector("#editor form").onsubmit = async (e) => {
     prompt = $("idea").value.trim(),
     ratio = $("ratio").value,
     provider = $("provider").value;
+  busy = $("run").disabled = $("drop").disabled = true;
+  $("run").textContent = "Generating…";
+  $("status").textContent = "";
+  $("result").replaceChildren();
+  try {
+    await renderMedia(kind, prompt, project, ratio, provider);
+  } catch (err) {
+    $("result").textContent = err.message;
+  } finally {
+    busy = $("run").disabled = false;
+    $("drop").disabled = current === "home";
+    $("run").textContent = "✦  Generate";
+  }
+};
+selectMode("image");
+projectList();
+async function renderMedia(kind, prompt, project, ratio, provider) {
   const job =
     kind === "image"
       ? {
@@ -408,24 +428,10 @@ document.querySelector("#editor form").onsubmit = async (e) => {
           portrait: $("orientation").selectedIndex === 1,
           voice: $("voice").value,
         };
-  busy = $("run").disabled = $("drop").disabled = true;
-  $("run").textContent = "Generating…";
-  $("status").textContent = "";
-  $("result").replaceChildren();
-  try {
-    const res = await post(kind === "image" ? "/generate" : "/create", job);
-    const media =
-      kind === "image"
-        ? { url: "data:image/png;base64," + (await res.json()).png, ratio }
-        : { blob: await res.blob() };
-    await saveItem({ project, kind, prompt, ...media });
-  } catch (err) {
-    $("result").textContent = err.message;
-  } finally {
-    busy = $("run").disabled = false;
-    $("drop").disabled = current === "home";
-    $("run").textContent = "✦  Generate";
-  }
-};
-selectMode("image");
-projectList();
+  const res = await post(kind === "image" ? "/generate" : "/create", job);
+  const media =
+    kind === "image"
+      ? { url: "data:image/png;base64," + (await res.json()).png, ratio }
+      : { blob: await res.blob() };
+  return await saveItem({ project, kind, prompt, ...media });
+}

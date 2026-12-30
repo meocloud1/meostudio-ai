@@ -1,0 +1,92 @@
+{
+  "plugins": [
+    {
+      "id": "film",
+      "name": "Film stock",
+      "suffix": "Fine 35mm grain, warm highlights, rich blacks and gentle halation."
+    },
+    {
+      "id": "macro",
+      "name": "Macro lens",
+      "suffix": "Extreme macro photography, shallow depth of field, soft diffused light."
+    },
+    {
+      "id": "ambient",
+      "name": "Ambient textures",
+      "suffix": "Sparse instrumental arrangement, evolving textures, no vocals, slow fade."
+    },
+    {
+      "id": "square",
+      "name": "Cover design",
+      "suffix": "Centered square album artwork, strong silhouette, generous negative space, no lettering."
+    }
+  ],
+  "templates": [
+    {
+      "name": "Creative brief",
+      "nodes": [
+        {
+          "type": "brief",
+          "text": "An observatory floating above the clouds at dawn."
+        },
+        {
+          "type": "text",
+          "from": 0,
+          "text": "Wide shot, soft violet light and deep shadows."
+        },
+        {
+          "type": "text",
+          "from": 0,
+          "text": "A quiet story about the astronomer who lives here."
+        }
+      ]
+    },
+    {
+      "name": "Short film",
+      "nodes": [
+        {
+          "type": "brief",
+          "text": "A night train crossing a frozen lake under the northern lights."
+        },
+        { "type": "director", "from": 0 },
+        { "type": "video", "from": 1 },
+        { "type": "writer", "from": 0 },
+        { "type": "voice", "from": 3 }
+      ]
+    },
+    {
+      "name": "Podcast intro",
+      "nodes": [
+        {
+          "type": "brief",
+          "text": "Introduce a show about urban gardens in unexpected places."
+        },
+        { "type": "writer", "from": 0 },
+        { "type": "voice", "from": 1 },
+        { "type": "producer", "from": 0 },
+        { "type": "music", "from": 3 }
+      ]
+    },
+    {
+      "name": "Local storyboard",
+      "nodes": [
+        {
+          "type": "brief",
+          "text": "A tiny red sailing boat at the edge of a waterfall."
+        },
+        {
+          "type": "text",
+          "from": 0,
+          "text": "Bird’s-eye view, watercolor illustration."
+        },
+        { "type": "local", "from": 1 },
+        {
+          "type": "text",
+          "from": 0,
+          "text": "Water level close-up, watercolor illustration."
+        },
+        { "type": "local", "from": 3 }
+      ]
+    }
+  ]
+}
