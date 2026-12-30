@@ -1,0 +1,20 @@
+services:
+  studio:
+    build: .
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - team:/data
+    environment:
+      MEO_USERS: ${MEO_USERS:?Set MEO_USERS to a JSON object of usernames and passwords}
+      MEO_HOSTS: ${MEO_HOSTS:-localhost,127.0.0.1}
+      COMFY_URL: ${COMFY_URL:-http://host.docker.internal:8188}
+      MEO_ENCODER: ${MEO_ENCODER:-auto}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  team:

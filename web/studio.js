@@ -302,7 +302,9 @@ function view(item, id) {
   $("gain").value = 100;
   $("mono").checked = false;
   $("end").value = "";
-  $("feedback").textContent = "";
+  $("feedback").textContent = item.encoder
+    ? "Encoded with " + item.encoder
+    : "";
   player.onloadedmetadata = () => {
     if (player.isConnected)
       $("end").value = Math.min(600, player.duration).toFixed(3);
@@ -332,6 +334,7 @@ function view(item, id) {
       if (!(destination in projects)) return;
       const copy = {
         ...item,
+        encoder: resp.headers.get("X-Meo-Encoder"),
         blob: await resp.blob(),
         prompt: item.prompt + " · Edit",
         project: destination,
@@ -435,3 +438,12 @@ async function renderMedia(kind, prompt, project, ratio, provider) {
       : { blob: await res.blob() };
   return await saveItem({ project, kind, prompt, ...media });
 }
+$("settings").addEventListener("click", async () => {
+  try {
+    const { encoder } = await (await fetch("/acceleration")).json();
+    $("gpu").textContent =
+      "Video export · " + (encoder === "libx264" ? "CPU (libx264)" : encoder);
+  } catch {
+    $("gpu").textContent = "Cannot check encoder";
+  }
+});

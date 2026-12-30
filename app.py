@@ -1,3 +1,4 @@
+import team
 from agents import agents
 from media import router
 from fastapi.responses import JSONResponse
@@ -13,8 +14,13 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, SecretStr
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-app = FastAPI(title="MeoStudio AI", version="0.3.0")
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
+app = FastAPI(title="MeoStudio AI", version="1.0.0")
+hosts=os.getenv("MEO_HOSTS","localhost,127.0.0.1,testserver").split(",")
+if not team.USERS and set(hosts)-{"localhost","127.0.0.1","testserver"}:
+    raise ValueError("Set MEO_USERS before enabling external hosts.")
+app.middleware("http")(team.authenticate)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
+app.include_router(team.router)
 COMFY = os.getenv("COMFY_URL", "http://127.0.0.1:8188").rstrip("/")
 SIZES = {"1:1": (1024, 1024), "3:2": (1536, 1024), "2:3": (1024, 1536)}
 

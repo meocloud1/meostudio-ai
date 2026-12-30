@@ -380,6 +380,10 @@
     }
   };
   window.addEventListener("projectChanged", restore);
+  setupTeam(
+    () => nodes,
+    (list) => change(validate(list)),
+  );
   palette();
   restore();
 })();

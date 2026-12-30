@@ -1,9 +1,23 @@
-# MeoStudio AI · v0.3.0
+# MeoStudio AI · v1.0.0
 
 Create images, short videos, instrumental tracks and voiceovers in one local workspace.
 Organize them by project or import your own clips for editing.
 
 ![MeoStudio AI creation workspace](preview.png)
+
+## Choose a setup
+
+- **Desktop** · Install Python 3.11–3.13 and run `MeoStudio.cmd` on Windows or
+  `sh MeoStudio.command` on macOS or Linux. These source launchers download
+  Chromium and open the studio in a dedicated application window.
+- **Team** · Deploy with Docker Compose, set up individual accounts and open
+  **Workflows → Team** to share revisions and discuss edits. Conflicting updates
+  are rejected. Media and keys stay out of shared graphs.
+- **GPU** · Settings shows the detected FFmpeg encoder. Supported hardware
+  includes NVENC, VideoToolbox, Quick Sync and AMF, with CPU fallback.
+  For local image generation use a GPU-enabled ComfyUI server.
+
+[Desktop, team setup, security and GPU guide](DEPLOY.md)
 
 ## Start locally
 
@@ -99,7 +113,7 @@ gpt-image-1. The tab keeps the entered key in memory until reload.
 
 ## Storage and privacy
 
-Keep the server on loopback. There is no user authentication. Project media
+Keep the default unauthenticated server on loopback. Use the [authenticated deployment](DEPLOY.md) for teams. Project media
 and prompts are stored in IndexedDB for the current browser profile and origin.
 Download important images before clearing site data. Gallery deletion does
 not remove ComfyUI output files or provider records. Image requests time out after
@@ -116,5 +130,6 @@ For the optional browser smoke test, start the server on port 8787, install
 Playwright with `python -m pip install playwright` and `python -m playwright install chromium`,
 then run `python checks/workflows.py`. It mocks cloud requests in an isolated
 browser profile.
+Run `python checks/team.py` to test two users, shared revisions, comments and conflict detection against an isolated temporary server.
 
 Licensed under [Apache 2.0](LICENSE).

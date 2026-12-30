@@ -28,6 +28,7 @@
     <section id="automation" hidden>
       <div class="flowbar">
         <h2>Workflow builder</h2>
+        <button id="team">Team</button>
         <button id="templates">Community templates</button
         ><button id="market">Plugin marketplace</button>
       </div>
@@ -116,6 +117,7 @@
   </main>
   <dialog id="config">
     <h2>Provider settings</h2>
+    <p id="gpu">Checking video encoder…</p>
     <label
       >ComfyUI · SDXL checkpoint<input
         id="model"
@@ -170,5 +172,31 @@
     </form>
   </dialog>
   <script src="studio.js"></script>
+  <dialog id="teamPanel">
+    <button id="closeTeam">Close</button>
+    <h2>Team workspace</h2>
+    <p id="account"></p>
+    <div class="row">
+      <button id="newTeam">Share as new</button
+      ><button id="updateTeam"></button>
+    </div>
+    <h3>Shared workflows</h3>
+    <select aria-label="Shared workflow" id="teamList"></select>
+    <div class="row">
+      <button id="pull">Load selected</button
+      ><button id="refreshTeam">Refresh</button>
+    </div>
+    <h3>Discussion</h3>
+    <div id="thread"></div>
+    <textarea
+      maxlength="1000"
+      id="message"
+      placeholder="Add a comment…"
+      aria-label="Comment"
+    ></textarea>
+    <button id="comment">Post comment</button>
+    <p id="teamStatus" role="status"></p>
+  </dialog>
+  <script src="team.js"></script>
   <script src="flows.js"></script>
 </html>

@@ -1,6 +1,7 @@
 """Provider adapters and local, non-destructive media exports."""
 
 import asyncio
+from functools import lru_cache
 import os
 import subprocess
 from pathlib import Path
@@ -126,6 +127,47 @@ async def create(job: Creation):
         )
 
 
+@lru_cache
+def encoder():
+    requested = os.getenv("MEO_ENCODER", "auto")
+    for codec in ["h264_nvenc", "h264_videotoolbox", "h264_qsv", "h264_amf"]:
+        if requested not in ("auto", codec):
+            continue
+        try:
+            test = subprocess.run(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=size=320x240",
+                    "-frames:v",
+                    "1",
+                    "-c:v",
+                    codec,
+                    "-f",
+                    "null",
+                    "-",
+                ],
+                timeout=6,
+                capture_output=True,
+            )
+            if test.returncode == 0:
+                return codec
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+    return "libx264"
+
+
+@router.get("/acceleration")
+def acceleration():
+    import shutil
+
+    return {"encoder": encoder() if shutil.which("ffmpeg") else "FFmpeg unavailable"}
+
+
 def export(data, kind, start, duration, volume, mono):
     with TemporaryDirectory() as folder:
         source = Path(folder) / "input"
@@ -173,7 +215,25 @@ def export(data, kind, start, duration, volume, mono):
             args += ["-map", "0:a:0", "-c:a", "libmp3lame"]
         args += ["-af", f"volume={volume}", "-threads", "2", str(output)]
         try:
-            subprocess.run(args, timeout=120, check=True, stderr=subprocess.PIPE)
+            selected = encoder() if movie else "libmp3lame"
+            if movie and selected != "libx264":
+                pos = args.index("libx264")
+                fast = args[:pos] + [selected] + args[pos + 3 :]
+                try:
+                    subprocess.run(
+                        fast, timeout=120, check=True, stderr=subprocess.PIPE
+                    )
+                except subprocess.SubprocessError:
+                    selected = "libx264"
+                else:
+                    args = None
+            if args:
+                subprocess.run(
+                    [args[0], "-y", *args[1:]],
+                    timeout=120,
+                    check=True,
+                    stderr=subprocess.PIPE,
+                )
         except FileNotFoundError:
             raise HTTPException(503, "Install FFmpeg and restart the studio.")
         except (subprocess.SubprocessError, OSError):
@@ -183,7 +243,9 @@ def export(data, kind, start, duration, volume, mono):
         if output.stat().st_size < 300 or output.stat().st_size > LIMIT:
             raise HTTPException(422, "Export is empty or exceeds 64 MiB.")
         return Response(
-            output.read_bytes(), media_type="video/mp4" if movie else "audio/mpeg"
+            output.read_bytes(),
+            headers={"X-Meo-Encoder": selected},
+            media_type="video/mp4" if movie else "audio/mpeg",
         )
 
 
