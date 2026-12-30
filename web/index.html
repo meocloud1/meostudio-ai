@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>MeoStudio AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <strong
+      ><svg width="30" height="30" viewBox="0 0 32 32">
+        <path fill="#b49aff" d="M2 27V5l14 11L30 5v22h-7V18l-7 6-7-6v9Z" />
+      </svg>
+      MeoStudio <em>AI</em></strong
+    >
+    <nav>
+      <button id="studio" class="active">Image studio</button
+      ><button id="library">Gallery</button>
+    </nav>
+    <button id="settings">Settings</button>
+  </header>
+  <main>
+    <section id="editor">
+      <small>IMAGE STUDIO</small>
+      <h1>What will you create?</h1>
+      <form>
+        <textarea
+          required
+          aria-label="Image prompt"
+          maxlength="4000"
+          id="idea"
+          placeholder="Describe a scene, style, lighting, and mood…"
+        ></textarea>
+        <div class="tools">
+          <select id="provider" aria-label="Image provider">
+            <option value="local">ComfyUI · SDXL</option>
+            <option value="cloud">OpenAI · GPT Image 1</option>
+          </select>
+          <select id="ratio" aria-label="Aspect ratio">
+            <option>1:1</option>
+            <option>3:2</option>
+            <option>2:3</option>
+          </select>
+          <button id="run">✦ &nbsp; Generate</button>
+        </div>
+      </form>
+      <p id="hint"></p>
+      <div id="result"></div>
+      <h2>Prompt ideas</h2>
+      <div class="grid" id="examples"></div>
+    </section>
+    <section id="collection" hidden>
+      <h1>Gallery</h1>
+      <p>Stored in this browser on this device.</p>
+      <div class="grid" id="images"></div>
+    </section>
+    <p role="status" id="status"></p>
+  </main>
+  <dialog id="config">
+    <h2>Provider settings</h2>
+    <label
+      >ComfyUI · SDXL checkpoint<input
+        id="model"
+        placeholder="sd_xl_base_1.0.safetensors"
+    /></label>
+    <label
+      >OpenAI API key<input
+        id="token"
+        type="password"
+        autocomplete="off"
+        placeholder="Optional if set on server"
+    /></label>
+    <p>
+      The key stays in this tab until reload and is sent through the local
+      server only for OpenAI requests.
+    </p>
+    <button id="done">Done</button>
+  </dialog>
+  <dialog id="viewer">
+    <button id="close">Close</button><img alt="Generated artwork" id="full" />
+    <p id="caption"></p>
+    <a id="save" download="meostudio.png">Download PNG</a>
+    <button id="reuse">Reuse prompt</button> <button id="remove">Delete</button>
+  </dialog>
+  <script src="studio.js"></script>
+</html>
